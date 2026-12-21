@@ -346,15 +346,15 @@ code{font: .91em ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
  .moon{margin-top:3px}
 }
 
-#conditions,.previewState,#listCode,#actionPreview div{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap}
+#conditions,.previewState,#actionPreview div{display:flex;gap:6px 12px;align-items:center;flex-wrap:wrap}
 #conditions label{display:flex;align-items:center;cursor:pointer;gap:8px;flex:none;min-width:0;color:var(--ink);font-size:14px;background:white;border-radius:10px;border:1px solid var(--edge);padding:9px 12px;min-height:44px}
 #conditions label:has(:checked){border-color:#b3c2f8;background:#edf1ff;color:#203eaa}
 #conditions input{width:18px;height:18px;margin:0;accent-color:#3957d6;cursor:pointer}
 .previewState{font-size:14px;color:var(--muted);margin:10px 0 16px}
 #toggleHelp{color:#006750}
-#listCode{background:#fff;border:1px solid var(--edge);border-radius:14px;justify-content:space-between;padding:12px 18px;font-size:14px;margin:10px 0 18px}
-#listCode small,#actionPreview small{display:block;color:var(--muted);margin-top:4px}
-#listCode i{display:block;width:min(100%,275px);height:40px;background:repeating-linear-gradient(90deg,#181818 0 2px,#fff 2px 6px,#181818 6px 9px,#fff 9px 10px,#181818 10px 11px,#fff 11px 15px,#181818 15px 20px,#fff 20px 22px,#181818 22px 23px,#fff 23px 26px)}
+
+#actionPreview small{display:block;color:var(--muted);margin-top:4px}
+
 #actionPreview{background:white;border:0;border-radius:20px;padding:22px;width:min(420px,94%);color:var(--ink)}
 #actionPreview::backdrop{background:#151d3d77}
 #actionPreview p,#actionPreview div{margin-top:14px}
@@ -371,8 +371,45 @@ code{font: .91em ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 .orderpage.noPics .lineItem{grid-template-columns:1fr}
 .orderpage.noPics .linePhoto{display:none}
 .demoEmpty{padding:18px 0;color:var(--sub)}
-@media(max-width:600px){#conditions{gap:6px}#conditions label{font-size:13px;padding:6px 8px;gap:6px}#listCode{padding:12px}}
+@media(max-width:600px){#conditions{gap:6px}#conditions label{font-size:13px;padding:6px 8px;gap:6px}}
 
+.orderRef{display:flex;align-items:center;min-width:0;max-width:100%;gap:6px;line-height:1.15}
+.orderRef .readNumber,.screen .orderRef .orderNo{font-weight:600;white-space:nowrap;letter-spacing:.005em;font-variant-numeric:tabular-nums;line-height:1.18}
+.card .orderRef .readNumber{font-size:min(1.24em,calc((100cqi - 52px)/7.6));color:var(--ink)}
+.screen .orderRef .readNumber,.screen .orderRef .orderNo{font-size:min(1.11em,calc((100cqi - 52px)/7.6));color:var(--text)}
+.screen .orderRef .orderNo{color:var(--inkblue)}
+.orderRef button.copyNumber{display:inline-grid;place-items:center;flex:0 0 44px;width:44px;height:44px;min-height:44px;background:transparent;color:var(--accent,var(--inkblue));border:0;border-radius:12px;cursor:pointer;padding:0}
+.orderRef .copyNumber svg{height:22px;width:22px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round}
+.orderRef .copyNumber:is(:hover,:focus-visible){background:var(--tint,var(--pale))}
+.orderRef .copyNumber.copied{color:#00634c;background:#dff7eb}
+.ident,.dhead .refBox,.card .meta{container-type:inline-size}
+.ident{gap:4px 8px}
+.dhead .refBox{flex:1;min-width:0}
+.dhead .orderRef{justify-content:space-between}
+.screen .ident .orderRef{max-width:100%}
+.card .meta,.card.F .meta,.card .summaryRow .meta{font-size:1em;display:flex;flex-flow:row wrap;align-items:center;justify-content:space-between;gap:0 8px;margin:0;width:100%;min-width:0}
+.card .meta .orderedOn{color:var(--muted);font-size:.875em}
+.card .meta .orderRef{gap:2px}
+.card .meta .readNumber{user-select:text}
+.card .meta+.money,.card .secondary>.money{align-items:center;text-align:left;justify-content:space-between;flex-direction:row-reverse;flex-wrap:wrap;gap:4px 10px}
+.card .secondary>.money{margin-top:8px}
+.card .secondary .goods+.money{margin-top:0}
+.card.E .secondary .goods{margin:12px 0 0}
+.card.E .secondary .meta{border-bottom:1px solid var(--line);padding-bottom:10px}
+.card.B .meta{margin-top:10px;padding-top:5px;border-top:1px solid var(--line)}
+.card.B .progress{margin-top:16px}
+.card.F .meta{margin:0 0 12px}
+.card.F.ready .primary .meta{border-radius:14px;background:var(--tint);padding:4px 10px 6px}
+.card.F.ready .primary .meta .readNumber{font-size:min(1.48em,calc((100cqi - 50px)/7.6))}
+.card.F .primary .meta{margin:14px 0 0}
+.card.F .primary .meta+.progress{margin-top:10px}
+@container(max-width:19em){.card .meta .orderedOn{padding-bottom:4px}}
+
+#copyNotice:not(:empty){position:fixed;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:1000;width:max-content;max-width:92vw;color:#fff;background:#172139;border-radius:12px;text-align:center;padding:12px 19px;font:600 16px/1.3 Source,sans-serif;pointer-events:none;box-shadow:0 4px 18px #131c3825}
+#manualCopy{max-width:min(390px,94vw);padding:20px;border-radius:16px;border:0;color:#172139;background:white}
+#manualCopy::backdrop{background:#12192c99}
+#manualCopy input{width:100%;margin:12px 0;padding:13px;font-size:20px;color:#172139;border-radius:10px;border:1px solid #dfe4ef}
+#manualCopy button{color:#294dc2;font-weight:600;min-height:44px}
 </style>
 </head>
 <body>
@@ -415,7 +452,8 @@ code{font: .91em ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
 </div>
 <div class="previewState" role="status"><span id="actionSummary"></span><b id="toggleHelp" hidden></b></div>
 </section>
-<div id="listCode" hidden><div><b>Штрихкод для получения</b><small>Общий для списка · пример</small></div><i aria-hidden="true"></i></div>
+<div role="status" aria-live="polite" id="copyNotice"></div>
+<dialog id="manualCopy" aria-labelledby="copyHeading"><h2 id="copyHeading">Скопируйте номер заказа</h2><p>Браузер не разрешил автоматическое копирование. Номер можно скопировать вручную.</p><input aria-label="Номер заказа" type="text" readonly><button type="button">Закрыть</button></dialog>
 <dialog id="actionPreview" aria-labelledby="actionTitle"><h2 id="actionTitle"></h2><p></p><small>Это прототип. Данные не отправляются.</small><div><button class="continueDemo"></button><button class="closeDemo">Закрыть</button></div></dialog>
 
 <p id="overviewNote"></p><div class="board"></div>
@@ -687,6 +725,38 @@ footer{padding-bottom:0}
 .card.dual .secondary .goods{gap:4px}
 .track.interactive{align-items:stretch}
 
+.orderRef{display:flex;align-items:center;min-width:0;max-width:100%;gap:6px;line-height:1.15}
+.orderRef .readNumber,.screen .orderRef .orderNo{font-weight:600;white-space:nowrap;letter-spacing:.005em;font-variant-numeric:tabular-nums;line-height:1.18}
+.card .orderRef .readNumber{font-size:min(1.24em,calc((100cqi - 52px)/7.6));color:var(--ink)}
+.screen .orderRef .readNumber,.screen .orderRef .orderNo{font-size:min(1.11em,calc((100cqi - 52px)/7.6));color:var(--text)}
+.screen .orderRef .orderNo{color:var(--inkblue)}
+.orderRef button.copyNumber{display:inline-grid;place-items:center;flex:0 0 44px;width:44px;height:44px;min-height:44px;background:transparent;color:var(--accent,var(--inkblue));border:0;border-radius:12px;cursor:pointer;padding:0}
+.orderRef .copyNumber svg{height:22px;width:22px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linejoin:round;stroke-linecap:round}
+.orderRef .copyNumber:is(:hover,:focus-visible){background:var(--tint,var(--pale))}
+.orderRef .copyNumber.copied{color:#00634c;background:#dff7eb}
+.ident,.dhead .refBox,.card .meta{container-type:inline-size}
+.ident{gap:4px 8px}
+.dhead .refBox{flex:1;min-width:0}
+.dhead .orderRef{justify-content:space-between}
+.screen .ident .orderRef{max-width:100%}
+.card .meta,.card.F .meta,.card .summaryRow .meta{font-size:1em;display:flex;flex-flow:row wrap;align-items:center;justify-content:space-between;gap:0 8px;margin:0;width:100%;min-width:0}
+.card .meta .orderedOn{color:var(--muted);font-size:.875em}
+.card .meta .orderRef{gap:2px}
+.card .meta .readNumber{user-select:text}
+.card .meta+.money,.card .secondary>.money{align-items:center;text-align:left;justify-content:space-between;flex-direction:row-reverse;flex-wrap:wrap;gap:4px 10px}
+.card .secondary>.money{margin-top:8px}
+.card .secondary .goods+.money{margin-top:0}
+.card.E .secondary .goods{margin:12px 0 0}
+.card.E .secondary .meta{border-bottom:1px solid var(--line);padding-bottom:10px}
+.card.B .meta{margin-top:10px;padding-top:5px;border-top:1px solid var(--line)}
+.card.B .progress{margin-top:16px}
+.card.F .meta{margin:0 0 12px}
+.card.F.ready .primary .meta{border-radius:14px;background:var(--tint);padding:4px 10px 6px}
+.card.F.ready .primary .meta .readNumber{font-size:min(1.48em,calc((100cqi - 50px)/7.6))}
+.card.F .primary .meta{margin:14px 0 0}
+.card.F .primary .meta+.progress{margin-top:10px}
+@container(max-width:19em){.card .meta .orderedOn{padding-bottom:4px}}
+
 </style><section id="board" class="board"></section>
 <section class="why" id="why" aria-labelledby="why-title">
 <div class="intro"><h2 id="why-title">Зачем менять карточку</h2>
@@ -702,7 +772,7 @@ footer{padding-bottom:0}
 <a href="#cards">К вариантам ↑</a>
 </section><footer><p id="dim"></p>
 <p>Длина линии отражает интервал между событиями. У коротких интервалов есть минимум для читаемости. Пунктир ведёт к будущим этапам. Если времени нет, шаги размещены равномерно.</p>
-<p>Данные для примера. Адрес и время этапов предполагают дополнительные данные в списке заказов. Штрихкод общий для списка. В деталях он отображается для конкретного заказа в пути или в аптеке, если есть данные. Все действия демонстрационные.</p>
+<p>Данные для примера. Адрес и время этапов предполагают дополнительные данные в списке заказов. Нажмите на значок рядом с номером, чтобы скопировать его. Штрихкод показан только в деталях при наличии данных. Все действия демонстрационные.</p>
 </footer><dialog aria-labelledby="modalTitle"></dialog></template>
 <section class="guide">
 <div class="panel" id="logic">
@@ -712,7 +782,7 @@ footer{padding-bottom:0}
 <div><h3>Затем подписи</h3><p>Измеряем отрисованные дату и время. В A и B при зазоре меньше 8 px выносим каждую вторую подпись наверх. В C проверяем и время, и границы разных дней. При нехватке места используем две стороны, затем строки. Кегль не уменьшаем.</p></div>
 <div><h3>Что видит покупатель</h3><p>Плашка сверху показывает текущий статус. У будущих событий нет времени. Прогноз вынесен в существующую строку под шкалой. Нажатие на шкалу открывает полную историю. В E сначала можно выбрать этап.</p></div></div>
 <details><summary>Когда появляются кнопки заказа</summary>
-<p>В списке «Я забрал заказ» доступно в пути и в аптеке. Если хотя бы один заказ на этих этапах и штрихкод получен, он выводится один раз для всего списка.</p>
+<p>В списке «Я забрал заказ» доступно в пути и в аптеке. Штрихкод в приложении общий для списка, поэтому в сравнении карточек он не показан. В деталях его можно включить для заказа в пути или в аптеке.</p>
 <p>В истории доступен повтор заказа. Оценка появляется у выполненного, отменённого или невыкупленного заказа без отзыва. В архиве обе кнопки скрыты.</p>
 <p>В деталях «Я забрал заказ» зависит только от статуса. Остальные кнопки доступны при наличии товаров вне архива. Повторить можно любой такой заказ. Отмена доступна у активного заказа, если её разрешили. Для выполненного, отменённого и невыкупленного заказа есть удаление и, если отзыва нет, оценка.</p></details>
 <details><summary>Статусы и исключения</summary>
@@ -905,18 +975,58 @@ function actionsFor(id,detail=orderOpen){
   code:receive&&enabled('code')}
 }
 const actionTitles={rate:'Оценить заказ',received:'Я забрал заказ',repeat:'Повторить заказ',cancel:'Отменить',remove:'Удалить'};
+const orderNumber='AM-987987978';
+const copySymbol='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2.6"/><path d="M15.5 5.5V5c0-1.1-.9-2-2-2H5C3.9 3 3 3.9 3 5v8.5c0 1.1.9 2 2 2h.5"/></svg>';
+const checkedSymbol='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6" stroke-width="2.5"/></svg>';
+function copyButton(){
+ return '<button type="button" class="copyNumber" data-number="'+orderNumber+'" aria-label="Скопировать номер заказа '+orderNumber+'" title="Скопировать номер заказа">'+copySymbol+'</button>'
+}
+function orderRef(){
+ return '<div class="orderRef"><b class="readNumber">№ '+orderNumber+'</b>'+copyButton()+'</div>'
+}
+const copyNotice=$('#copyNotice'),manualCopy=$('#manualCopy');
+let noticeTimer;
+manualCopy.querySelector('button').onclick=()=>manualCopy.close();
+async function copyOrder(button){
+ const value=button.dataset.number;
+ let copied=false;
+ try{await navigator.clipboard.writeText(value);copied=true}catch{
+  const area=document.createElement('textarea');
+  area.readOnly=true;area.value=value;
+  area.style.cssText='position:fixed;left:0;top:0;opacity:0;font-size:16px';
+  document.body.append(area);
+  try{area.focus({preventScroll:true});area.select();area.setSelectionRange(0,value.length);copied=document.execCommand('copy')}catch{}
+  finally{area.remove();button.focus({preventScroll:true})}
+ }
+ clearTimeout(noticeTimer);
+ if(!copied){
+  copyNotice.textContent='';
+  const input=manualCopy.querySelector('input');input.value=value;
+  manualCopy.showModal();input.focus();input.select();return
+ }
+ button.classList.add('copied');button.innerHTML=checkedSymbol;
+ copyNotice.textContent='Номер '+value+' скопирован';
+ clearTimeout(button.copyTimer);
+ button.copyTimer=setTimeout(()=>{button.classList.remove('copied');button.innerHTML=copySymbol},2100);
+ noticeTimer=setTimeout(()=>copyNotice.textContent='',2100)
+}
+document.addEventListener('click',ev=>{
+ const btn=ev.composedPath().find(node=>node.dataset?.number);
+ if(btn)copyOrder(btn)
+});
+
 function actionBtn(type,cls,text=actionTitles[type]){
  return '<button type="button" class="'+cls+'" data-act="'+type+'">'+text+'</button>'
 }
 function orderPanel(){
  const id=+val('status'),a=actionsFor(id);
  $('#optionsPanel').hidden=isolate;
- const visible={addr:newOpen||orderOpen,deadline:a.active,photos:!orderOpen||a.items,code:a.receive,reviewed:a.group&&a.finished,archive:!a.active,items:orderOpen,allowCancel:orderOpen&&a.group&&a.active};
+ const visible={addr:newOpen||orderOpen,deadline:a.active,photos:!orderOpen||a.items,code:orderOpen&&a.receive,reviewed:a.group&&a.finished,archive:!a.active,items:orderOpen,allowCancel:orderOpen&&a.group&&a.active};
  for(const [key,on] of Object.entries(visible))$('#'+key).parentElement.hidden=!on;
  const actions=[a.receive&&'Я забрал заказ',a.cancel&&'Отменить',a.remove&&'Удалить',a.rate&&'Оценить заказ',a.repeat&&(orderOpen?'Повторить':'Повторить заказ')].filter(Boolean);
  const place=a.archive?'Архив':orderOpen?'Детали':a.active?'Активный заказ':'История';
  $('#actionSummary').textContent=place+' · '+(actions.length?(actions.length===1?'Кнопка «':'Кнопки «')+actions.join('», «')+'»':'Нет кнопок заказа');
- $('#listCode').hidden=isolate||orderOpen||!a.code;
+
  $('#toggleHelp').textContent=lastFeedback;
  $('#toggleHelp').hidden=!lastFeedback;
 }
@@ -1005,7 +1115,7 @@ function orderDetails(i,m,w,s){
  const c=m.id,a=actionsFor(c,true),canReceive=a.receive;
  const badge='<button class="badge s'+c+' showHistory" aria-label="История заказа. '+names[c]+'">'+names[c]+'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg></button>';
  const when=c<=4&&!enabled('deadline')?['Статус заказа','']:c<4?['Ожидаемая дата доставки',m.eta.replace('Предполагаемая дата прибытия ','')]:c===4?['Ваш заказ в аптеке','до 21 декабря']:c===7?['Заказ отменен',m.events[m.current]?.date?.day+'абря']:['Статус заказа',''];
- const header='<div class="dhead"><button class="backToList" aria-label="К карточке заказа">'+icon('back')+'</button><div><b>Заказ № AM-987987978</b><small>от 13 декабря 2026</small></div></div>';
+ const header='<div class="dhead"><button class="backToList" aria-label="К карточке заказа">'+icon('back')+'</button><div class="refBox">'+orderRef()+'<small>от 13 декабря 2026</small></div></div>';
  const start='<div class="dcurrent"><div><div class="dmuted">'+when[0]+'</div><b>'+when[1]+'</b></div>'+badge+'</div><div class="trackBlock"></div>';
  const barcode=a.code?'<div class="dbarcode">Покажите штрихкод сотруднику аптеки<div class="sample" aria-hidden="true"><i></i></div><small>Демонстрационный штрихкод</small></div>':'';
  const bonuses=a.items&&c!==6&&c!==7?'<div class="dpair"><span class="dmuted">Бонусы за этот заказ</span><b>+12 витаминок</b></div>':'';
@@ -1071,11 +1181,11 @@ function card(i,m,w,s){
   const items=!enabled('photos')?'':'<div class="tabletGoods"><div style="zoom:'+Math.min(1,(dim-3)/374)+'">'+products()+'</div></div>';
   const forecast=m.eta?'<p class="forecast">'+m.eta+'</p>':'';
   const controls='<div class="commands">'+(mode==='column'?forecast:'')+action+'</div>';
-  const order='<div class="summary"><div class="summaryTop"><div class="ident">Заказ #AM-987987978</div><div class="ordered">Заказ от 13 декабря 2026</div><div class="price"><b>1 206,63 ₽</b>'+(a.active?'<span>Оплата в аптеке</span>':'')+'</div></div>'+items+(mode==='panes'?controls:'')+'</div>';
+  const order='<div class="summary"><div class="summaryTop"><div class="ident"><span>№ AM-987987978</span></div><div class="ordered">Заказ от 13 декабря 2026</div><div class="price"><b>1 206,63 ₽</b>'+(a.active?'<span>Оплата в аптеке</span>':'')+'</div></div>'+items+(mode==='panes'?controls:'')+'</div>';
   const timeline='<div class="timeline"><div class="timeTitle">Статус заказа<span class="badge s'+c+'">'+names[c]+'</span></div><div class="trackBlock"></div>'+(mode!=='column'?forecast:'')+'</div>';
   return outer+order+timeline+(mode!=='panes'?controls:'')+'</div>'
  }
- const shell='<div class="surround"><div class="ident"><span>Заказ #AM-987987978</span><span class="badge s'+c+'">'+names[c]+'</span></div><div class="ordered">Заказ от 13 декабря 2026</div><div class="price"><b>1 206,63 ₽</b>'+(a.active?'<span>Оплата в аптеке</span>':'')+'</div>'+(enabled('photos')?products():'')+'</div>';
+ const shell='<div class="surround"><div class="ident"><span>№ AM-987987978</span><span class="badge s'+c+'">'+names[c]+'</span></div><div class="ordered">Заказ от 13 декабря 2026</div><div class="price"><b>1 206,63 ₽</b>'+(a.active?'<span>Оплата в аптеке</span>':'')+'</div>'+(enabled('photos')?products():'')+'</div>';
  const lower='<div class="surround">'+(m.eta?'<p class="forecast">'+m.eta+'</p>':'')+action+'</div>';
  return '<div class="screen '+(dark?'dark ':'')+(isolate?'isolate ':'')+(s>=1.6?'large':'')+'" style="width:'+w+'px;--s:'+s+'">'+shell+'<div class="trackBlock"></div>'+lower+'</div>'
 }
@@ -1226,7 +1336,7 @@ function render(){
  $('#doneNow').hidden=$('#readyNow').hidden=isolate;
  orderPanel();
  const w=+val('width'),s=+val('scale'),which=val('which'),m=getData();
- $('#list').setAttribute('aria-pressed',!newOpen&&!isolate&&!orderOpen);$('#orderMode').setAttribute('aria-pressed',orderOpen);$('#overviewNote').textContent=orderOpen?'Детали заказа · Нажмите на статус или шкалу для истории. Нажмите на «Состав заказа» или «Сумма заказа», чтобы раскрыть или свернуть раздел. Адрес, товары и штрихкод даны для примера. Действия с заказом показаны в демонстрационном режиме.':isolate?'Сравнение шкал без остальной части карточки.':'Нажмите на номер заказа, чтобы открыть детали. Нажмите на шкалу, чтобы посмотреть историю.';
+ $('#list').setAttribute('aria-pressed',!newOpen&&!isolate&&!orderOpen);$('#orderMode').setAttribute('aria-pressed',orderOpen);$('#overviewNote').textContent=orderOpen?'Детали заказа · Нажмите на статус или шкалу для истории. Нажмите на «Состав заказа» или «Сумма заказа», чтобы раскрыть или свернуть раздел. Адрес, товары и штрихкод даны для примера. Действия с заказом показаны в демонстрационном режиме.':isolate?'Сравнение шкал без остальной части карточки.':'Нажмите на номер заказа, чтобы открыть детали, или на значок рядом, чтобы скопировать номер.';
  $('#detail').setAttribute('aria-pressed',isolate);
  $('.moon').setAttribute('aria-pressed',dark);
  $('.moon').innerHTML=icon(dark?'sun':'moon');
@@ -1240,7 +1350,7 @@ function render(){
   const title=opt.querySelector('.ident');
   if(title){
    const el=title.querySelector('span')||title;
-   const control=document.createElement('button');control.textContent=el.textContent;control.className='orderNo';control.setAttribute('aria-label','Открыть детали заказа');control.onclick=()=>changeMode('order',index);el.replaceChildren(control)
+   const control=document.createElement('button');control.textContent=el.textContent;control.className='orderNo';control.setAttribute('aria-label','Открыть детали заказа');control.onclick=()=>changeMode('order',index);el.className='orderRef';el.replaceChildren(control);el.insertAdjacentHTML('beforeend',copyButton())
   }
   const back=opt.querySelector('.backToList');if(back)back.onclick=()=>changeMode('list',index);
   const badge=opt.querySelector('.showHistory');if(badge)badge.onclick=showHistory;
@@ -1317,7 +1427,7 @@ function compose(v,m,w,z){
  const place=enabled('addr')?'<div class="place">'+icon('pin')+'<span>Аптека на ул. Ленина, 24</span></div>':'';
  const calendar='<div class="calendar">'+icon(symbols[id]||'time')+'</div>';
  const bottom=ended&&hasDate?day+' декабря':!ended&&hasDate?headline:'';
- const meta='<div class="meta"><b>№ AM-987987978</b><span>от 13 декабря 2026</span></div>';
+ const meta='<div class="meta">'+orderRef()+'<span class="orderedOn">от 13 декабря 2026</span></div>';
  const qty=v==='F'?(w>375?3:2):w<310||z>=1.6&&w<355?3:4;
  const pay=id<5?'К оплате в аптеке':'Сумма заказа';
  const photos=enabled('photos')?'<button class="goods" aria-label="Состав заказа, 7 товаров" data-dialog="goods">'+[0,1,2,3].slice(0,qty).map(thumb).join('')+'<span class="extra">+'+(7-qty)+'</span>'+(v==='F'?'':icon('right'))+'</button>':'';
@@ -1328,9 +1438,9 @@ function compose(v,m,w,z){
  const route='<div class="progress"></div>';
  const date=ended&&hasDate?'<span class="endDate">'+bottom+'</span>':'';
  const info='<div class="arrival"><div class="pair"><h3>'+headline+'</h3>'+badge+date+'</div>'+place+'</div>';
- if(v==='B')return '<section class="primary">'+info+route+'</section><section class="secondary">'+photos+'<div class="summaryRow">'+meta+price+'</div>'+buttons+'</section>';
- if(v==='E')return '<section class="secondary"><div class="summaryRow">'+meta+price+'</div>'+photos+'</section><section class="primary"><div class="deliveryHead"><h3>'+headline+'</h3>'+badge+'</div>'+place+route+'</section>'+buttons;
- return '<section class="primary"><div class="trip">'+calendar+'<div><h3>'+state+'</h3>'+(bottom?'<div class="due">'+bottom+'</div>':'')+'</div></div>'+place+route+'</section><section class="secondary"><div class="summaryRow">'+photos+price+'</div>'+meta+buttons+'</section>'
+ if(v==='B')return '<section class="primary">'+info+meta+route+'</section><section class="secondary">'+photos+price+buttons+'</section>';
+ if(v==='E')return '<section class="secondary">'+meta+price+photos+'</section><section class="primary"><div class="deliveryHead"><h3>'+headline+'</h3>'+badge+'</div>'+place+route+'</section>'+buttons;
+ return '<section class="primary"><div class="trip">'+calendar+'<div><h3>'+state+'</h3>'+(bottom?'<div class="due">'+bottom+'</div>':'')+'</div></div>'+place+(a.receive?meta:'')+route+'</section><section class="secondary">'+(!a.receive?meta:'')+'<div class="summaryRow">'+photos+price+'</div>'+buttons+'</section>'
 }
 function title(e){return names[e.k]}
 function pin(e,check=false){return '<span class="pin">'+icon(check&&e.state==='past'?'tick':symbols[e.k])+'</span>'}
@@ -1449,7 +1559,7 @@ $('.board').onclick=ev=>{
   which.value=version==='all'?String('ABCDEF'.indexOf(v)):'all';
   render();document.getElementById('top').scrollIntoView();return
  }
- if(b.dataset.act)return;
+ if(b.dataset.act||b.dataset.number)return;
  if(b.dataset.dialog){modal(b.dataset.dialog);return}
  const step=b.dataset.step;
  if(step!=null)selected=+step;else expanded[v]=!expanded[v];
