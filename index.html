@@ -373,7 +373,7 @@ code{font: .91em ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
   <label>Текст<select id="scale"><option value="1">100 %</option><option value="1.3">130 %</option><option value="1.6">160 %</option><option value="2">200 %</option></select></label>
   <label>Показать<select id="which"><option value="all">Все варианты</option></select></label>
  </div>
- <div class="try"><button id="stress">Тесно · 320 px и 130 %</button><button id="real">Как в макете</button><button id="wide">Планшет</button><button id="readyNow" hidden>К выдаче</button><button id="whyNow" hidden>Зачем менять карточку ↓</button><span class="explain" id="explain"></span></div>
+ <div class="try"><button id="stress">Тесно · 320 px и 130 %</button><button id="real">Как в макете</button><button id="wide">Планшет</button><button id="readyNow" hidden>К выдаче</button><button id="doneNow" hidden>Выполнен</button><button id="detailCode" aria-pressed="false" hidden>Есть штрихкод</button><button id="whyNow" hidden>Зачем менять карточку ↓</button><span class="explain" id="explain"></span></div>
  <p id="overviewNote"></p><div class="board"></div>
  <dialog class="sheet"><div class="row">Статус заказа<button aria-label="Закрыть">✕</button></div><div id="history"></div></dialog>
 <section id="newStudies" hidden aria-label="Новые карточки B, E и F"></section><template id="newContent"><style>*{box-sizing:border-box}
@@ -607,12 +607,48 @@ h3{color:var(--ink)}
 .heading b{background:#172139;color:white}
 .data{margin-bottom:20px}
 footer{padding-bottom:0}
+
+.data label[hidden]{display:none}
+.data{gap:4px 18px;margin:12px 0 4px}
+.data label{min-height:36px}
+.data input{width:18px;height:18px}
+#toggleHelp{font-size:14px;color:#526079;margin:0 0 18px}
+.track{justify-content:flex-start}
+.track .node{min-width:40px;width:min-content;overflow-wrap:normal;word-break:normal;flex:none}
+.track .stepName{white-space:normal;min-height:2.24em;text-align:center;display:flex;align-items:center;text-wrap:balance}
+.node .stamp{line-height:1.15}
+.track.interactive button.node{height:auto;min-height:48px;min-width:48px;width:min-content;justify-content:flex-start;padding:8px 0 12px;gap:10px}
+.track.interactive button[aria-pressed=true]:after{top:auto;bottom:-1px}
+.track.interactive .node[aria-pressed=true] .stamp{color:var(--accent);font-weight:600}
+.interactive+.readout{margin-top:0}
+.readout span{font-size:.92em;color:var(--muted)}
+.card .steps.full{padding:0 0 12px}
+.card .steps .row{overflow-wrap:normal;word-break:normal}
+.card .steps .row time{white-space:normal;text-wrap:balance}
+.card .steps .row span{max-width:100%}
+.card .steps li{padding-bottom:10px}
+.card .steps li:last-child{padding-bottom:0}
+.F .progress{padding-bottom:4px}
+.F .progress:has(.blank){padding-bottom:0}
+.B .primary:has(.steps) .progress{margin-top:18px}
+.E .primary .steps.full{padding:3px 4px 15px}
+.actions .sub[data-dialog="code"]{gap:8px}
+.actions .sub[data-dialog="code"]+.sub{color:var(--muted)}
+
+.track.interactive .node time.stamp{padding-inline:4px}
+.track .stepName{white-space:pre;text-wrap:nowrap}
+.track .node .pin{flex:none}
+@container(min-width:16.5em){.card .steps li .row{flex-direction:row;align-items:center;justify-content:space-between}}
+
+.card.dual .secondary .goods{gap:4px}
+.track.interactive{align-items:stretch}
+
 </style><div class="data">
 <label><input type="checkbox" checked id="addr">Адрес аптеки</label>
 <label><input type="checkbox" checked id="deadline">Срок известен</label>
 <label><input type="checkbox" checked id="photos">Фото товаров</label>
-<label><input type="checkbox" id="code">Код при выдаче</label>
-<label><input type="checkbox" id="reviewed">Уже оценён</label></div>
+<label><input type="checkbox" id="code" checked>Есть штрихкод</label>
+<label><input type="checkbox" id="reviewed">Заказ уже оценён</label></div><p id="toggleHelp" role="status"></p>
 <section id="board" class="board"></section>
 <section class="why" id="why" aria-labelledby="why-title">
 <div class="intro"><h2 id="why-title">Зачем менять карточку</h2>
@@ -628,17 +664,17 @@ footer{padding-bottom:0}
 <a href="#cards">К вариантам ↑</a>
 </section><footer><p id="dim"></p>
 <p>Длина линии отражает интервал между событиями. У коротких интервалов есть минимум для читаемости. Пунктир ведёт к будущим этапам. Если времени нет, шаги размещены равномерно.</p>
-<p>Данные для примера. Адрес и время этапов предполагают дополнительные данные в списке заказов. Кнопки открывают демонстрационные окна без изменения заказа.</p>
+<p>Данные для примера. Адрес и время этапов предполагают дополнительные данные в списке заказов. В приложении штрихкод в деталях доступен в пути и в аптеке при наличии данных. Кнопка показа прямо в карточке — предложение для сравнения. Кнопки открывают демонстрационные окна без изменения заказа.</p>
 </footer><dialog aria-labelledby="modalTitle"></dialog></template>
 <section class="guide">
 <div class="panel" id="logic">
 <h2>Как разместить подписи</h2>
 <p>Сравните варианты A–F. Удаётся ли сразу определить текущий статус? У какой отметки сложнее всего прочитать дату и время? Попробуйте также режим «Тесно».</p>
-<div class="cols"><div><h3>Сначала точки</h3><p>Оставляем под каждый будущий переход одинаковый шаг. Остаток делим пропорционально времени между фактическими отметками. Фиксируем короткие интервалы на минимуме 40 px и пересчитываем остальные. В E минимум 48 px для нажатия.</p></div>
+<div class="cols"><div><h3>Сначала точки</h3><p>Оставляем под каждый будущий переход одинаковый шаг. Остаток делим пропорционально времени между фактическими отметками. Фиксируем короткие интервалы на минимуме 40 px и пересчитываем остальные. В исходном E минимум 48 px для нажатия. В новых карточках учитываем фактическую ширину надписей и размер областей нажатия.</p></div>
 <div><h3>Затем подписи</h3><p>Измеряем отрисованные дату и время. В A и B при зазоре меньше 8 px выносим каждую вторую подпись наверх. В C проверяем и время, и границы разных дней. При нехватке места используем две стороны, затем строки. Кегль не уменьшаем.</p></div>
 <div><h3>Что видит покупатель</h3><p>Плашка сверху показывает текущий статус. У будущих событий нет времени. Прогноз вынесен в существующую строку под шкалой. Нажатие на шкалу открывает полную историю. В E сначала можно выбрать этап.</p></div></div>
 <details><summary>Статусы и исключения</summary>
-<p>Первый статус — «В обработке». Дальше идут «Принят», «Собираем заказ», «В пути» и «Заказ в аптеке». Завершение, невыкуп и отмена — отдельные исходы. При отмене путь обрывается на последнем известном событии и отметке отмены. Если времени нет, ставим прочерк, для неполной истории используем равные шаги. Для неизвестного состояния шкалу не строим.</p>
+<p>Первый статус — «В обработке». Дальше идут «Принят», «Собираем заказ», «В пути» и «Заказ в аптеке». Отдельные исходы — «Выполнен», «Не был выкуплен» и «Отменен». При отмене путь обрывается на последнем известном событии и отметке отмены. Если времени нет, ставим прочерк, для неполной истории используем равные шаги. Для неизвестного состояния шкалу не строим.</p>
 <p>Даты и время заданы для примера. Никакие данные о реальных заказах не запрашиваются.</p></details>
 </div>
 <section class="panel" id="refs">
@@ -781,7 +817,7 @@ const icons={
 };
 const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[k]+'</svg>';
 const names=['В обработке','Принят','Собираем заказ','В пути','Заказ в аптеке','Выполнен','Не был выкуплен','Отменен','Статус уточняется'];
-const full=[...names];full[2]='Собираем ваш заказ';full[5]='Вы забрали заказ';full[6]='Заказ не был выкуплен';
+const full=names;
 const symbols=['time','accept','box','van','shop','bag','undo','cross'];
 const pad=n=>String(n).padStart(2,'0');
 function localDate(minutes){
@@ -843,7 +879,7 @@ function orderDetails(i,m,w,s){
  const when=c<4?['Ожидаемая дата доставки',m.eta.replace('Предполагаемая дата прибытия ','')]:c===4?['Ваш заказ в аптеке','до 21 декабря']:c===7?['Заказ отменен',m.events[m.current]?.date?.day+'абря']:['Статус заказа',''];
  const header='<div class="dhead"><button class="backToList" aria-label="К карточке заказа">'+icon('back')+'</button><div><b>Заказ № AM-987987978</b><small>от 13 декабря 2026</small></div></div>';
  const start='<div class="dcurrent"><div><div class="dmuted">'+when[0]+'</div><b>'+when[1]+'</b></div>'+badge+'</div><div class="trackBlock"></div>';
- const barcode=canReceive?'<div class="dbarcode">Покажите штрихкод сотруднику аптеки<div class="sample" aria-hidden="true"><i></i></div><small>Демонстрационный штрихкод</small></div>':'';
+ const barcode=canReceive&&newCards.hasCode()?'<div class="dbarcode">Покажите штрихкод сотруднику аптеки<div class="sample" aria-hidden="true"><i></i></div><small>Демонстрационный штрихкод</small></div>':'';
  const bonuses=c<=4?'<div class="dpair"><span class="dmuted">Бонусы за этот заказ</span><b>+12 витаминок</b></div>':'';
  const actions=c===8?'':'<div class="dactions" aria-disabled="true"><span class="alert">'+(ended?'Удалить':'Отменить')+'</span><span>Повторить</span></div>';
  const goods=[
@@ -926,7 +962,17 @@ function fill(root,index,m){
   block.tabIndex=0;block.setAttribute('role','button');block.setAttribute('aria-label','Открыть историю заказа. '+label);
   block.onclick=showHistory;block.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();showHistory()}}
  }
- function rows(){block.innerHTML=vertical(m);popup();return 'Строки'}
+ function rows(){
+  block.innerHTML=vertical(m);
+  if(orderOpen){
+   const lines=[...block.querySelectorAll('li')];
+   lines.forEach(el=>el.style.setProperty('--gap','0px'));
+   const min=Math.max(36,...lines.map(el=>Math.ceil(el.offsetHeight)+10));
+   const distances=spans(m.weights,m.weights.length*(min+10),min);
+   distances.forEach((value,i)=>lines[i].style.minHeight=value+'px')
+  }
+  popup();return 'Строки'
+ }
  if(!es.length){block.textContent=names[8];block.classList.add('only');return 'Нет данных'}
  if(index===5)return rows();
  function measure(html,cls){
@@ -939,7 +985,7 @@ function fill(root,index,m){
  });
  const maxWidth=Math.max(...labels.map(a=>a.w)), min=index===4?48:40;
  const inset=index===4?25:index===3?16:Math.max(index===1?21:15,Math.ceil(maxWidth/2)+1);
- if(W-2*inset<min*weights.length)return rows();
+ if(W-2*inset<min*weights.length||orderOpen&&index===4&&maxWidth>2*inset-2)return rows();
  const sizes=spans(weights,W-2*inset,min);
  let cursor=inset;
  const xs=labels.map((a,i)=>{a.x=cursor;cursor+=sizes[i]||0;return a.x});
@@ -956,7 +1002,8 @@ function fill(root,index,m){
   groups.forEach(g=>{g.x=(g.start+g.end)/2});
   if(!fits(groups)||!fits(actual.map(a=>({...a,...measure('<strong>'+es[a.i].date?.clock+'</strong>','dateLabel now')}))))type=0;
  }
- const alternate=(type===1||type===0)&&!fits(actual);
+ const detailE=orderOpen&&type===4;
+ const alternate=(type===1||type===0||detailE)&&!fits(actual);
  if(alternate&&[0,1].some(p=>!fits(actual.filter(a=>a.i%2===p))))return rows();
  let elements='',tail='',height,axis;
  const put=(cls,x,y,body='',style='')=>{elements+='<span class="'+cls+'" style="left:'+x+'px;top:'+y+'px;'+style+'">'+body+'</span>'};
@@ -984,6 +1031,11 @@ function fill(root,index,m){
   tail='<div class="legend">'+actual.map(a=>'<div class="'+es[a.i].state+'"><i>'+(a.i+1)+'</i><time>'+es[a.i].stamp+'</time></div>').join('')+'</div>'
  }else{
   axis=24;height=48;
+  if(detailE){
+   axis=alternate?lh+29:24;
+   height=axis+36+lh;
+   actual.forEach(a=>put('dateLabel '+es[a.i].state,a.x,alternate&&a.i%2?0:axis+29,a.text))
+  }
   const active=selected<0?current:selected,e=es[active];
   tail='<button class="selection" style="width:100%;min-height:44px" aria-label="Открыть полную историю"><b>'+e.title+'</b><span>'+(e.stamp||'Ожидается')+' '+icon('right')+'</span></button>';
  }
@@ -1040,7 +1092,10 @@ function render(){
  $('#newMode').setAttribute('aria-pressed',newOpen);
  $('#newStudies').hidden=!newOpen;
  $('#overviewNote').hidden=$('.board').hidden=$('#explain').hidden=newOpen;
- $('#whyNow').hidden=$('#readyNow').hidden=!newOpen;
+ $('#doneNow').hidden=$('#whyNow').hidden=$('#readyNow').hidden=!newOpen;
+ $('#detailCode').hidden=!orderOpen||!['3','4'].includes(val('status'));
+ $('#detailCode').setAttribute('aria-pressed',String(newCards.hasCode()));
+ $('#detailCode').textContent=newCards.hasCode()?'Убрать штрихкод':'Показать штрихкод';
  const w=+val('width'),s=+val('scale'),which=val('which'),m=getData();
  $('#list').setAttribute('aria-pressed',!newOpen&&!isolate&&!orderOpen);$('#orderMode').setAttribute('aria-pressed',orderOpen);$('#overviewNote').textContent=orderOpen?'Детали заказа · Нажмите на статус или шкалу для истории. Нажмите на «Состав заказа» или «Сумма заказа», чтобы раскрыть или свернуть раздел. Адрес, товары и штрихкод даны для примера. Действия с заказом недоступны.':isolate?'Сравнение шкал без остальной части карточки.':'Нажмите на номер заказа, чтобы открыть детали. Нажмите на шкалу, чтобы посмотреть историю.';
  $('#detail').setAttribute('aria-pressed',isolate);
@@ -1063,6 +1118,7 @@ function render(){
   opt.querySelectorAll('details').forEach(el=>el.ontoggle=fit);
   const height=Math.round(opt.querySelector('.trackBlock').offsetHeight);
   opt.querySelector('small').textContent=height+' px';
+  if(index===4&&orderOpen)opt.querySelector('.caption').textContent='У каждого пройденного этапа есть дата и время. Нажмите на значок, чтобы увидеть название.';
   if(index!==5&&kind==='Строки')opt.querySelector('.caption').innerHTML='<b>Включён F.</b> Подписи или отметки перестали помещаться даже при чередовании.';
   if(index===2&&['Две стороны','В один ряд'].includes(kind))opt.querySelector('.caption').innerHTML='<b>Включён A.</b> Датам или времени стало тесно либо часть данных отсутствует.';
   if(kind==='Нет данных')opt.querySelector('.caption').textContent='Если статус неизвестен, пройденные этапы не угадываем.';
@@ -1113,12 +1169,9 @@ icons.pin='<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx=
 icons.tick='<path d="m5 12 4 4L19 6" stroke-width="2.5"/>';
 const variants={
  B:['Сначала срок','Прогноз и маршрут идут первыми. Под каждым пройденным этапом есть дата и время. В тесной карточке вместо шкалы появится список.'],
- E:['Сначала заказ','Заказ можно узнать по номеру, сумме и фото. Нажмите на иконку в блоке доставки, чтобы посмотреть время этапа.'],
- F:['Сначала статус','Текущий статус и последние события. На широком планшете история видна целиком. Нажмите на товары, чтобы посмотреть состав.']
+ E:['Сначала заказ','Заказ можно узнать по номеру, сумме и фото. Нажмите на иконку, чтобы узнать название этапа. Если подписи не помещаются, все этапы видны списком.'],
+ F:['Сначала статус','Сразу видны все этапы и время каждого события. Если надписи длинные, время переходит на следующую строку.']
 };
-const labels=['Создан','Принят','Сборка','Отправка','Аптека','Выдан','Невыкуп','Отмена'];
-const captions=['Оформили заказ','Заказ принят','Начали сборку','Передали в доставку','Готов к выдаче','Заказ получен','Заказ не выкуплен','Заказ отменён'];
-const next=['Оформление','Подтверждение','Сборка','Доставка','Прибытие в аптеку'];
 const params=new URLSearchParams(location.search);
 let selected=-1,expanded={},model,version='all',signature='';
 function thumb(i){
@@ -1130,7 +1183,7 @@ function compose(v,m,w,z){
  const id=m.id,d=m.events[m.current]?.date,ended=id>=5&&id<8;
  const day=id<4?(val('scenario')==='days'?'17':val('scenario')==='same'?'14':'16'):id===4?'21':d?.day.split(' ')[0];
  const hasDate=!!day&&(ended||$('#deadline').checked);
- const state=['В обработке','Принят','Собираем заказ','В пути','Заказ в аптеке','Вы забрали заказ','Заказ не выкуплен','Заказ отменён','Уточняем статус'][id];
+ const state=names[id];
  const verb=id<4?'Ожидаем':id===4?'Заберите до':'';
  const headline=!ended&&hasDate?verb+' '+day+' декабря':state;
  const badge=hasDate&&!ended?'<span class="badge">'+state+'</span>':'';
@@ -1144,7 +1197,7 @@ function compose(v,m,w,z){
  const price='<div class="money"><b>'+total+'</b><span>'+pay+'</span></div>';
  const rate=ended&&!$('#reviewed').checked?'<button class="sub" data-dialog="rate">Оценить заказ</button>':'';
  const receive=id===3||id===4?'<button class="'+(id===4&&!$('#code').checked?'cta':'sub')+'" data-dialog="received">Я забрал заказ</button>':'';
- const barcode=id===4&&$('#code').checked?'<button class="cta" data-dialog="code">'+icon('barcode')+'Показать код получения</button>':'';
+ const barcode=(id===3||id===4)&&$('#code').checked?'<button class="'+(id===4?'cta':'sub')+'" data-dialog="code">'+icon('barcode')+'Показать штрихкод</button>':'';
  const repeat=ended?'<button class="cta repeat" data-dialog="repeat">'+icon('undo')+'Повторить заказ</button>':'';
  const actions=barcode+receive+repeat+rate;
  const buttons=actions?'<div class="actions">'+actions+'</div>':'';
@@ -1155,43 +1208,54 @@ function compose(v,m,w,z){
  if(v==='E')return '<section class="secondary"><div class="summaryRow">'+meta+price+'</div>'+photos+'</section><section class="primary"><div class="deliveryHead"><h3>'+headline+'</h3>'+badge+'</div>'+place+route+'</section>'+buttons;
  return '<section class="primary"><div class="trip">'+calendar+'<div><h3>'+state+'</h3>'+(bottom?'<div class="due">'+bottom+'</div>':'')+'</div></div>'+place+route+'</section><section class="secondary"><div class="summaryRow">'+photos+price+'</div>'+meta+buttons+'</section>'
 }
-function title(e){return e.state==='wait'?next[e.k]:captions[e.k]}
+function title(e){return names[e.k]}
 function pin(e,check=false){return '<span class="pin">'+icon(check&&e.state==='past'?'tick':symbols[e.k])+'</span>'}
 function stamp(e){return e.date?'<time>'+e.stamp+'</time>':e.state==='wait'?'':'<time>Без времени</time>'}
-function historyList(m,compact){
- const first=compact?Math.max(0,m.current-1):0,last=compact?Math.max(m.current+1,2):m.events.length;
- const heights=spans(m.weights,m.weights.length*(compact?46:50),40);
- return '<ol class="steps '+(compact?'':'full')+'">'+m.events.slice(first,last).map((e,j,arr)=>{
-  const i=first+j;
-  return '<li class="'+e.state+(i>=m.current?' dash':'')+'" style="--step:'+(j===arr.length-1?0:heights[i])+'px" '+(e.state==='now'?'aria-current="step"':'')+'>'+pin(e,true)+'<div class="row"><span>'+title(e)+'</span>'+stamp(e)+'</div></li>'
- }).join('')+'</ol>'
+function historyList(m){
+ return '<ol class="steps full">'+m.events.map((e,i)=>
+  '<li class="'+e.state+(i>=m.current?' dash':'')+'" '+(e.state==='now'?'aria-current="step"':'')+'>'+pin(e,true)+'<div class="row"><span>'+title(e)+'</span>'+stamp(e)+'</div></li>'
+ ).join('')+'</ol>'
+}
+function spaceRows(target,m){
+ const rows=[...target.querySelectorAll('.steps li')];
+ if(!rows.length)return;
+ const min=Math.max(40,...rows.map(el=>Math.ceil(el.offsetHeight)+3));
+ const gaps=spans(m.weights,m.weights.length*(min+10),min);
+ rows.slice(0,-1).forEach((el,i)=>el.style.setProperty('--step',gaps[i]+'px'))
 }
 function progress(root,v,m){
  if(!m.events.length){root.innerHTML='<p class="blank">История появится, когда получим данные о заказе.</p>';return}
  const open=!!expanded[v],isE=v==='E';
- const toggle='<button class="more" aria-expanded="'+open+'" aria-controls="hist'+v+'">'+(open?'Свернуть историю':'История заказа')+icon('down')+'</button>';
- function vertical(){root.innerHTML='<div id="hist'+v+'">'+historyList(m,!open)+'</div>'+toggle}
- if(v==='F'||v==='B'&&open){vertical();return}
+ const toggle='<button class="more" aria-expanded="'+open+'" aria-controls="hist'+v+'">'+(open?'Вернуться к шкале':'Все этапы списком')+icon('down')+'</button>';
+ function vertical(switched=false){
+  root.innerHTML='<div id="hist'+v+'">'+historyList(m)+'</div>'+(switched?toggle:'');
+  spaceRows(root,m)
+ }
+ if(v==='F'||open){vertical(open);return}
  const index=selected<0?m.current:selected;
  const e=m.events[index];
  root.innerHTML='<div class="track '+(isE?'interactive':'')+'">'+m.events.map((ev,i)=>{
   const attr=' class="node '+ev.state+'" '+(i===m.current?'aria-current="step"':'');
-  if(isE)return '<button'+attr+' data-step="'+i+'" aria-pressed="'+(i===index)+'" aria-label="'+title(ev)+' '+ev.stamp+'">'+pin(ev)+'</button>';
-  return '<div'+attr+'>'+pin(ev)+'<span>'+labels[ev.k]+'</span><span class="stamp">'+(ev.date?ev.date.clock+'<small>'+ev.date.day+'</small>':ev.state==='wait'?'':'—')+'</span></div>'
- }).join('')+'</div>'+(isE?'<div class="readout" aria-live="polite"><b>'+title(e)+'</b>'+(e.state==='wait'?'<time>Впереди</time>':stamp(e))+'</div>':'')+toggle+'<div id="hist'+v+'" '+(open?'':'hidden')+'>'+(open?historyList(m,false):'')+'</div>';
+  const times=ev.date?'<time class="stamp">'+ev.date.clock+'<small>'+ev.date.day+'</small></time>':ev.state==='wait'?'':'<span class="stamp">—</span>';
+  if(isE)return '<button'+attr+' data-step="'+i+'" aria-pressed="'+(i===index)+'" aria-label="'+title(ev)+' '+ev.stamp+'">'+pin(ev)+times+'</button>';
+  return '<div'+attr+'>'+pin(ev)+'<span class="stepName">'+title(ev).replace('Собираем заказ','Собираем\nзаказ').replace('Заказ в аптеке','Заказ\nв аптеке').replace('Не был выкуплен','Не был\nвыкуплен')+'</span>'+times+'</div>'
+ }).join('')+'</div>'+(isE?'<div class="readout" aria-live="polite"><b>'+title(e)+'</b><span>'+(e.state==='wait'?'Впереди':e.state==='now'?(m.id>=5?'Итог':'Сейчас'):'Пройдено')+'</span></div>':'')+toggle+'<div id="hist'+v+'" hidden></div>';
  const track=root.querySelector('.track'),nodes=[...track.children],widths=nodes.map(n=>n.getBoundingClientRect().width);
- const gap=isE?0:6,max=Math.max(...widths),available=track.clientWidth;
- const minimum=widths.reduce((a,b)=>a+b,0)+gap*(widths.length-1);
- if(minimum>available+.1){vertical();return}
- const lo=widths[0]/2,hi=track.clientWidth-widths.at(-1)/2;
+ const gap=isE?0:8,available=track.getBoundingClientRect().width;
+ const lo=widths[0]/2,hi=available-widths.at(-1)/2;
  const floors=widths.slice(1).map((w,i)=>(w+widths[i])/2+gap);
- let left=hi-lo;
- const distances=Array(floors.length).fill(0);
- let indexes=floors.map((_,i)=>i);
+ const unknown=m.weights.every(w=>w===null);
+ const boundary=unknown?0:m.current,wait=floors.length-boundary;
+ const minimumWait=Math.max(0,...floors.slice(boundary)),space=hi-lo;
+ const minimumDone=floors.slice(0,boundary).reduce((a,b)=>a+b,0);
+ if(minimumDone+wait*minimumWait>space+.01){vertical();return}
+ const future=wait?Math.max(minimumWait,Math.min(space/floors.length,(space-minimumDone)/wait)):0;
+ const distances=Array(floors.length).fill(future);
+ let left=space-wait*future;
+ let indexes=Array.from({length:boundary},(_,i)=>i);
  while(indexes.length){
-  const done=indexes.filter(i=>m.weights[i]!=null);
-  const sum=done.reduce((a,i)=>a+m.weights[i],0),unit=left/indexes.length;
-  indexes.forEach(i=>distances[i]=m.weights[i]==null||!sum?unit:unit*done.length*m.weights[i]/sum);
+  const sum=indexes.reduce((a,i)=>a+m.weights[i],0);
+  indexes.forEach(i=>distances[i]=sum?left*m.weights[i]/sum:left/indexes.length);
   const small=indexes.filter(i=>distances[i]<floors[i]-.001);
   if(!small.length)break;
   small.forEach(i=>{distances[i]=floors[i];left-=floors[i]});
@@ -1199,13 +1263,14 @@ function progress(root,v,m){
  }
  let x=lo;
  nodes.forEach((n,i)=>{
-  if(i) n.style.marginLeft=(distances[i-1]-floors[i-1]+gap)+'px';
+  if(i)n.style.marginLeft=(distances[i-1]-floors[i-1]+gap)+'px';
   if(i<distances.length){
    track.insertAdjacentHTML('afterbegin','<i class="line '+(i>=m.current?'future':'')+'" style="left:'+x+'px;width:'+distances[i]+'px"></i>');
    x+=distances[i]
   }
  })
 }
+
 function draw(){
  const w=+val('width'),z=+val('scale'),m=model;
  $('.board').innerHTML=Object.entries(variants).filter(([v])=>version==='all'||version===v).map(([v,[name,tip]])=>
@@ -1218,7 +1283,15 @@ function draw(){
   const pane=dual?(size-70)/2.18:medium?(size-46)/2.18:size;
   card.className='card '+v+(dual?' dual':medium?' medium':pane<354?' narrow':'')+(z>=1.6?' huge':'')+(m.id===4||m.id===5?' ready':m.id===6||m.id===7?' bad':'');
   card.innerHTML=compose(v,m,pane,z);
-  if(dual&&v==='F'&&expanded.F==null)expanded.F=true;
+  const pictures=card.querySelector('.goods');
+  if(pictures&&v!=='F'){
+   while(pictures.scrollWidth>pictures.clientWidth&&pictures.querySelectorAll('.thumb').length>1){
+    const tiles=pictures.querySelectorAll('.thumb');
+    tiles[tiles.length-1].remove();
+    pictures.querySelector('.extra').textContent='+'+(goods.length-tiles.length+1)
+   }
+  }
+
   const solo=study.querySelector('a');
   solo.href='#cards';
   progress(card.querySelector('.progress'),v,m)
@@ -1231,13 +1304,21 @@ function render(reset=false){
  const letter='ABCDEF'[Number(val('which'))];
  version=letter||'all';
  model=getData();
+ const canCode=[3,4].includes(model.id),canRate=[5,6,7].includes(model.id);
+ $('#code').parentElement.hidden=!canCode;
+ $('#reviewed').parentElement.hidden=!canRate;
+ $('#deadline').parentElement.hidden=model.id>4;
+ $('#toggleHelp').textContent=canCode?
+  ($('#code').checked?'Штрихкод доступен в карточке и деталях заказа.':'Штрихкод не получен. Кнопка показа скрыта.')+' Для проверки оценки выберите «Выполнен».':
+  canRate?($('#reviewed').checked?'Отзыв уже есть. Кнопка «Оценить заказ» скрыта.':'Отзыва пока нет. Заказ можно оценить.')+' Для проверки штрихкода выберите «В пути» или «Заказ в аптеке».':
+  'Штрихкод доступен в пути и в аптеке. Оценка доступна после выполнения, отмены или невыкупа.';
  root.host.classList.toggle('dark',dark);
  draw()
 }
 const dialog=$('dialog');
 function modal(type){
  const note=type==='rate'?['Оценить заказ','Здесь можно будет оставить отзыв. В прототипе оценка не отправляется.']:type==='received'?['Я забрал заказ','В приложении здесь понадобится подтверждение получения. В прототипе статус заказа не изменится.']:null;
- const title=type==='goods'?'Состав заказа':type==='code'?'Код получения':'Повтор заказа';
+ const title=type==='goods'?'Состав заказа':type==='code'?'Штрихкод для получения':'Повтор заказа';
  const details=type==='goods'?goods.map(([name,qty,cost],i)=>'<div class="item">'+thumb(i)+'<div>'+name+'<div class="row"><span>'+qty+' шт.</span><b>'+formatPrice(cost)+'</b></div></div></div>').join('')+'<div class="price row">Итого<b>'+total+'</b></div>':type==='code'?'<p>№ AM-987987978</p><div class="barcode"></div><p>Демонстрационный код. Получить заказ по нему нельзя.</p>':'<p>Здесь откроется корзина для проверки наличия и цен. В прототипе заказ не создаётся.</p>';
  dialog.style.setProperty('--s',val('scale'));
  dialog.innerHTML='<div class="heading"><h2 id="modalTitle">'+(note?note[0]:title)+'</h2><button aria-label="Закрыть">'+icon('cross')+'</button></div>'+(note?'<p>'+note[1]+'</p>':details);
@@ -1263,11 +1344,13 @@ $('.board').onclick=ev=>{
  if(step==null&&v==='F'&&expanded.F&&root.getBoundingClientRect().top<0)root.scrollIntoView({block:'start'})
 };
 root.querySelector('.why a').onclick=ev=>{ev.preventDefault();document.getElementById('top').scrollIntoView()};
-return {render,why:()=>root.querySelector('#why').scrollIntoView({block:'start'})}
+return {render,hasCode:()=>$('#code').checked,toggleCode:()=>{$('#code').checked=!$('#code').checked},why:()=>root.querySelector('#why').scrollIntoView({block:'start'})}
 
 })();
 $('#newMode').onclick=()=>changeMode('cards');
 $('#readyNow').onclick=()=>{$('#status').value=4;selected=-1;render()};
+$('#doneNow').onclick=()=>{$('#status').value=5;selected=-1;render()};
+$('#detailCode').onclick=()=>{newCards.toggleCode();render()};
 $('#whyNow').onclick=newCards.why;
 if(newOpen){
  const incoming=new URLSearchParams(location.search);
