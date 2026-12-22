@@ -76,6 +76,31 @@ dialog{width:min(420px,95vw);padding:22px;border:0;border-radius:20px}dialog::ba
 .device{container-type:inline-size}
 @container(max-width:740px){.wide .card,.wide .dbody{padding-inline:16px;column-gap:18px}.wide .items{padding-left:14px}.wide .card{grid-template-columns:minmax(0,39fr) minmax(0,61fr)}.wide .dock{padding-inline:16px 6px}.wide .product{gap:7px}.wide .payments.row{gap:3px}}
 
+#views{flex-wrap:wrap}#views button{white-space:nowrap}nav{margin-bottom:10px}
+#tip,#legend p{color:var(--muted);font-size:15px;font-weight:400}#tip{max-width:1080px;margin:0 auto 20px}
+#legend{max-width:1080px;margin:28px auto 0;background:var(--panel);padding:22px;border-radius:18px}#legend h2{color:inherit;font-size:21px;margin:0 0 16px}
+#symbols{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.legendItem{--dot:40px;display:flex;align-items:center;text-align:left;gap:12px;padding:12px;border-radius:12px;border:1px solid var(--edge);font-weight:600;--done:#4563dc}
+.legendItem .pin{background:var(--now,var(--done))}.legendItem[aria-pressed=true],.legendItem:hover{border-color:var(--link)}
+.horizontal .desc{margin-top:8px}.horizontal time{margin:0}.horizontal time b{font-size:1.07em;font-weight:600;color:var(--ink)}.horizontal time small{font-weight:400;font-size:1em;margin-top:2px}.horizontal .now time b{color:var(--focus)}
+.horizontal.overflow{overflow-x:auto;padding-block:6px;scrollbar-width:thin}
+.vertical{font-size:.9375em;margin-inline:2px}.vertical .label{font-weight:400;text-align:left;justify-content:start}.vertical .now .label{font-weight:600}.vertical time{font-size:.92em}.vertical .desc{align-items:center}.vertical .wait .label{color:var(--wait)}.stack .desc{gap:4px}.stack .label{justify-self:start}
+.vertical .link.future{background:repeating-linear-gradient(to bottom,var(--rail) 0 5px, transparent 5px 9px)}
+.wide.portrait .lead{grid-column:1;grid-row:1}.wide.portrait .items,.wide.portrait .empty{grid-column:2;grid-row:1/3}.wide.portrait .items{margin:0}.wide.portrait .dbody{grid-template-rows:auto 1fr}.wide.portrait .lead{padding-bottom:20px}
+.wide .brief{padding-top:1px}
+.device.covered{min-height: min(475px, var(--scroll));position:relative}.device.covered .scroll{overflow:hidden}
+.veil{position:absolute;inset:0;display:flex;align-items:end;justify-content:center;z-index:5;background:#0b153c59}
+.sheetBox{border-radius:22px 22px 0 0;width:min(100%,520px);padding:0 16px 26px;background:var(--paper);max-height:96%;overflow:auto;overscroll-behavior:contain}
+.sheetTop{display:flex;align-items:center;justify-content:space-between;color:var(--navy);padding:12px 0 10px;position:sticky;top:0;background:var(--paper);z-index:1}
+.sheetTop h3{margin:0;font-size:1.18em}.sheetTop button{font:400 28px/1 Arial;width:44px;height:44px;margin-right:-10px;color:var(--grey)}
+.device .sheetBox .timeline{margin-top:4px}.sheet .label{font-size:1.067em}
+@container(max-width:310px){.horizontal{font-size:.75em}}
+@media(max-width:980px){#symbols{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:720px){#views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;font-size:15px}#views button{padding:9px 3px}#legend{padding:14px}#symbols{gap:6px}.legendItem{--dot:32px;gap:7px;padding:8px;font-size:14px}#tip{margin-bottom:12px}#board{gap:21px}}
+@media(max-width:350px){#symbols{grid-template-columns:1fr}}
+
+.horizontal.tight{margin-inline:-8px}
+
 
 </style></head>
 <body>
@@ -85,14 +110,16 @@ dialog{width:min(420px,95vw);padding:22px;border:0;border-radius:20px}dialog::ba
 <div class="filters">
 <label>Статус заказа<select id="status"></select></label>
 <label>Интервалы<select id="scenario"><option value="usual">Обычные</option><option value="close">Короткие в начале</option><option value="same">Одна минута</option><option value="slow">Долгая сборка</option><option value="days">Несколько дней</option><option value="missing">Часть дат отсутствует</option></select></label>
-<label>Ширина экрана<select id="width"><option value="auto">По окну</option><optgroup label="Телефон"><option value="320">320 dp</option><option value="360">360 dp</option><option value="375">375 dp</option><option value="393">393 dp</option><option value="412">412 dp</option><option value="430">430 dp</option></optgroup><optgroup label="Планшет"><option value="600">600 dp</option><option value="768">768 dp</option><option value="840">840 dp</option><option value="1024">1024 dp</option><option value="1280">1280 dp</option></optgroup></select></label>
+<label>Ширина экрана<select id="width"><option value="auto">По окну</option><optgroup label="Телефон"><option value="280">280 dp</option><option value="320">320 dp</option><option value="360">360 dp</option><option value="375">375 dp</option><option value="393">393 dp</option><option value="412">412 dp</option><option value="430">430 dp</option></optgroup><optgroup label="Планшет"><option value="600">600 dp</option><option value="768">768 dp</option><option value="840">840 dp</option><option value="1024">1024 dp</option><option value="1280">1280 dp</option></optgroup></select></label>
 <label>Текст<select id="scale"><option value="1">100%</option><option value="1.15">115%</option><option value="1.3">130%</option><option value="1.6">160%</option><option value="2">200%</option></select></label>
 <label hidden id="fromLabel">Отменён после этапа<select id="from"></select></label>
 </div>
 <details id="settings"><summary>Данные заказа</summary><div id="flags"></div></details>
 </section>
-<nav><div id="views"><button data-mode="both">Оба экрана</button><button data-mode="cards">Список</button><button data-mode="order">Детали</button></div><span id="spec"></span></nav>
+<nav><div id="views"><button data-mode="both">Сравнить</button><button data-mode="cards">Список</button><button data-mode="order">Детали ↔</button><button data-mode="vertical">Детали ↕</button><button data-mode="sheet">Диалог</button><button data-mode="icons">Иконки</button></div><span id="spec"></span></nav>
+<p id="tip">Нажмите на плашку статуса в заказе, чтобы открыть историю этапов.</p>
 <div id="board"></div>
+<section id="legend"><h2>Иконки статусов</h2><div id="symbols"></div><p>Нажмите на иконку, чтобы посмотреть заказ на этом этапе.</p></section>
 <footer>Показаны примеры заказов с условными датами и временем на устройстве. Длина линии зависит от времени между этапами. У близких отметок есть минимальный отступ, у будущих — равный шаг. Прочерк означает, что время пройденного этапа неизвестно.</footer>
 </main><dialog></dialog>
 <script>
@@ -164,9 +191,9 @@ $('#flags').innerHTML=Object.entries(flags).map(([id,label])=>'<label><input id=
 function set(id,v){if([...$('#'+id).options].some(o=>o.value===String(v)))$('#'+id).value=v}
 const hash=location.hash;
 const isSmall=()=>innerWidth<=720;
-let mode=hash.startsWith('#order')?'order':hash.startsWith('#cards')?'cards':isSmall()?'cards':'both';
+let mode=['#icons','#vertical','#sheet','#both'].includes(hash)?hash.slice(1):hash.startsWith('#order')?'order':hash.startsWith('#cards')?'cards':isSmall()?'cards':'both';
 set('status',q.get('status')||'4');set('from',q.get('from')||2);
-set('width',q.get('width')||(hash.includes('tablet')?840:isSmall()?'auto':393));
+set('width',q.get('width')||(hash.includes('tablet')?840:isSmall()?'auto':innerWidth<1330?360:393));
 set('scenario',q.get('scenario'));set('scale',q.get('scale'));
 document.body.classList.toggle('dark',q.get('theme')==='dark');
 function getData(){
@@ -206,25 +233,48 @@ function distribute(weights,space,minima){
  }
  return result
 }
-function scaleB(root,m){
+const detailNames=names.slice();
+detailNames[2]='Собираем ваш заказ';
+detailNames[5]='Вы забрали заказ';
+detailNames[6]='Заказ не был выкуплен';
+const pin=k=>'<span class="pin">'+icon(symbols[k])+'</span>';
+function scaleB(root,m,layout='horizontal'){
  if(!m.events.length){root.innerHTML='<div class="sub">Нет данных об этапах заказа</div>';return}
- const width=root.clientWidth, count=m.events.length, roomy=width>=500*+val('scale');
- const dot=width<330?28:roomy?36:32;
+ const vertical=layout!=='horizontal',sheet=layout==='sheet';
+ if(!vertical&&root.clientWidth<300&&+val('scale')>=1.6)root.classList.add('tight');
+ root.classList.add(layout);
+ const width=root.clientWidth,count=m.events.length;
+ const dot=vertical?32:width<280?24:width<330?28:width<500?32:36;
  root.style.setProperty('--dot',dot+'px');
- const labels=['В обработке','Принят','Собираем\nзаказ','В пути','Заказ\nв аптеке','Выполнен','Не был\nвыкуплен','Отменен'];
- root.innerHTML='<div class="path" role="list" aria-label="Этапы заказа">'+m.events.map((e,i)=>
- '<div role="listitem" class="stop '+e.state+(i%2===0?' up':'')+'" '+(i===m.current?'aria-current="step"':'')+'><span class="pin">'+icon(symbols[e.k])+'</span><div class="desc"><span class="label">'+(roomy?e.title:labels[e.k])+'</span>'+(e.date?'<time>'+e.date.clock+'<small>'+e.date.day+'</small></time>':e.state==='wait'?'':'<time>—</time>')+'</div></div>').join('')+'</div>';
+ root.innerHTML='<div class="path" role="list" aria-label="Этапы заказа">'+m.events.map((e,i)=>{
+  const label=sheet?detailNames[e.k]:e.title;
+  const stamp=e.date?'<time>'+(vertical?e.stamp:'<b>'+e.date.clock+'</b><small>'+e.date.day+'</small>')+'</time>':e.state==='wait'?'':'<time>—</time>';
+  return '<div role="listitem" class="stop '+e.state+(i%2===0?' up':'')+'" aria-label="'+label+' '+e.stamp+'" '+(i===m.current?'aria-current="step"':'')+'>'+pin(e.k)+'<div class="desc">'+(vertical?'<span class="label">'+label+'</span>':'')+stamp+'</div></div>'
+ }).join('')+'</div>';
  const path=root.firstChild,nodes=[...path.children];
- const widths=nodes.map(n=>n.offsetWidth);
- const line=(i,x,d,vertical)=>'<i aria-hidden="true" class="link '+(i>=m.current?'future':'')+'" style="'+(vertical?'top:'+x+'px;height:':'left:'+x+'px;width:')+d+'px"></i>';
- function horizontal(alt){
-  const start=Math.max(widths[0]/2,dot/2+4),end=Math.max(widths.at(-1)/2,dot/2+4);
-  const space=width-start-end;
-  const min=widths.slice(1).map((w,i)=>alt?dot+13:Math.max(dot+12,(w+widths[i])/2+8));
-  const gaps=distribute(m.weights,space,min);
+ const line=(i,x,d)=>'<i aria-hidden="true" class="link '+(i>=m.current?'future':'')+'" style="'+(vertical?'top:'+x+'px;height:':'left:'+x+'px;width:')+d+'px"></i>';
+ if(vertical){
+  root.classList.add('vertical');
+  if(nodes.some(n=>n.querySelector('time')&&Math.abs(n.querySelector('time').offsetTop-n.querySelector('.label').offsetTop)>7))root.classList.add('stack');
+  const heights=nodes.map(n=>n.offsetHeight), floor=Math.max(...heights)+14;
+  const gaps=distribute(m.weights,(count-1)*(floor+9),Array(count-1).fill(floor));
+  let y=heights[0]/2;
+  nodes.forEach((n,i)=>{
+   if(i<gaps.length){
+    n.style.marginBottom=(gaps[i]-(heights[i]+heights[i+1])/2)+'px';
+    path.insertAdjacentHTML('beforeend',line(i,y,gaps[i]));y+=gaps[i]
+   }
+  });
+  return
+ }
+ const widths=nodes.map(n=>Math.ceil(n.offsetWidth)+1);
+ function horizontal(alt,available=width){
+  const inset=Math.max(Math.max(...widths)/2,dot/2+4);
+  const space=available-2*inset;
+  const floor=Math.max(dot+(width<300?9:12),alt?(Math.max(...widths)+7)/2:Math.max(...widths)+(width<300?6:8));
+  const gaps=distribute(m.weights,space,Array(count-1).fill(floor));
   if(!gaps)return false;
-  const xs=[start];gaps.forEach(g=>xs.push(xs.at(-1)+g));
-  if(xs.some((x,i)=>x<widths[i]/2-.01||x+widths[i]/2>width+.01||(alt&&i>1&&x-xs[i-2]<(widths[i]+widths[i-2])/2+7)))return false;
+  const xs=[inset];gaps.forEach(g=>xs.push(xs.at(-1)+g));
   if(alt){
    root.classList.add('stagger');
    const above=Math.max(...nodes.map((n,i)=>i%2?0:n.querySelector('.desc').offsetHeight))+8;
@@ -233,29 +283,18 @@ function scaleB(root,m){
   }
   nodes.forEach((n,i)=>{
    n.style.position='absolute';n.style.left=xs[i]+'px';n.style.transform='translateX(-50%)';
-   if(i<gaps.length)path.insertAdjacentHTML('beforeend',line(i,xs[i],gaps[i],false))
+   if(i<gaps.length)path.insertAdjacentHTML('beforeend',line(i,xs[i],gaps[i]))
   });
   if(!alt)path.style.height=Math.max(...nodes.map(n=>n.offsetHeight))+'px';
   return true
  }
  if(horizontal(false)||horizontal(true))return;
- root.classList.add('vertical');
- nodes.forEach((n,i)=>{
-  n.querySelector('.label').textContent=m.events[i].title;
-  const t=n.querySelector('time');if(t)t.textContent=m.events[i].stamp
- });
- if(nodes.some(n=>n.querySelector('time')&&Math.abs(n.querySelector('time').offsetTop-n.querySelector('.label').offsetTop)>7))root.classList.add('stack');
- const heights=nodes.map(n=>n.offsetHeight), floor=Math.max(...heights)+11;
- const gaps=distribute(m.weights,(count-1)*(floor+8),Array(count-1).fill(floor));
- let y=heights[0]/2;
- nodes.forEach((n,i)=>{
-  if(i<gaps.length){
-   n.style.marginBottom=(gaps[i]-(heights[i]+heights[i+1])/2)+'px';
-   path.insertAdjacentHTML('beforeend',line(i,y,gaps[i],true));y+=gaps[i]
-  }
- })
+ root.classList.add('overflow');
+ const extended=(Math.max(...widths)+20)*count;
+ path.style.width=extended+'px';
+ horizontal(false,extended);
+ root.scrollLeft=m.current>=count/2?extended-width:0;
 }
-
 const btn=(type,cls='round',text=actionTitles[type])=>'<button class="'+cls+'" data-act="'+type+'">'+text+'</button>';
 const pic=i=>'<span class="pic" aria-hidden="true" style="--left:-'+(16+54*i)+'px"></span>';
 const photos=()=>enabled('items')&&enabled('photos')?'<div class="photos">'+goods.map((_,i)=>pic(i)).join('')+'</div>':'';
@@ -263,7 +302,7 @@ const sub=t=>'<div class="sub">'+t+'</div>';
 const info='<span class="info">i</span>';
 function badge(c,detail=false){
  if(c===8)return '';
- return detail?btn('info','badge s'+c,names[c]+info):'<span class="badge s'+c+'">'+names[c]+'</span>'
+ return btn('info','badge s'+c,names[c]+(detail?info:''))
 }
 function toolbar(detail){
  return '<div class="top">'+(detail?'<button class="back" data-mode="cards" aria-label="Вернуться к списку">'+icon('back')+'</button>':'<span class="back" aria-hidden="true">'+icon('back')+'</span>')+'<div>'+(detail?'Заказ № '+orderNumber+sub('от 13 декабря 2026'):'Заказы')+'</div></div>'
@@ -294,6 +333,33 @@ function url(){
  u.hash=mode;
  history.replaceState(null,'',u)
 }
+function tone(k){return k===4?' ready':k===6||k===7?' bad':''}
+function fillLegend(){
+ $('#symbols').innerHTML=symbols.map((key,k)=>'<button data-status="'+k+'" class="legendItem'+tone(k)+'" aria-pressed="'+(k===+val('status'))+'">'+pin(k)+'<span>'+names[k]+'</span></button>').join('');
+}
+function openStatus(device,m){
+ if(device.querySelector('.veil'))return;
+ document.querySelectorAll('.veil').forEach(closeStatus);
+ const overlay=document.createElement('div');
+ overlay.className='veil';
+ overlay.innerHTML='<section role="dialog" aria-modal="true" aria-label="Статус" class="sheetBox"><div class="sheetTop"><h3>Статус</h3><button data-dismiss aria-label="Закрыть диалог">×</button></div><div class="timeline"></div></section>';
+ device.classList.add('covered');
+ for(const el of device.children)el.inert=true;
+ device.append(overlay);
+ scaleB(overlay.querySelector('.timeline'),m,'sheet');
+ resizeFrames();
+ if(mode!=='sheet')overlay.querySelector('button').focus({preventScroll:true});
+ const bounds=overlay.querySelector('.sheetBox').getBoundingClientRect();
+ if(mode!=='sheet'&&(bounds.bottom>innerHeight||bounds.top<0))overlay.querySelector('.sheetBox').scrollIntoView({block:'nearest'});
+}
+function closeStatus(overlay){
+ if(mode==='sheet'){switchView('order');return}
+ const device=overlay.parentElement;
+ overlay.remove();device.classList.remove('covered');
+ for(const el of device.children)el.inert=false;
+ device.querySelector('.badge')?.focus({preventScroll:true});
+ resizeFrames()
+}
 function render(){
  const m=getData(),a=actionsFor(m.id,true),both=mode==='both',d=mode!=='cards';
  const applicable={deadline:a.active,photos:a.items,code:a.receive&&d,items:true,reviewed:a.finished&&!a.archive&&(both||!d||a.items),allowCancel:a.active&&d&&a.items,archive:a.finished,addr:d,vits:d&&a.items&&![6,7].includes(m.id)};
@@ -303,41 +369,54 @@ function render(){
  $('#theme').innerHTML=icon(dark?'sun':'moon');
  document.querySelectorAll('#views button').forEach(b=>b.setAttribute('aria-pressed',mode===b.dataset.mode));
  const board=$('#board'),available=board.clientWidth;
- const w=+val('width')||Math.min(innerWidth,1280);
+ const w=+val('width')||Math.max(280,Math.min(innerWidth,1280));
  const z=+val('scale'),wide=w>=600&&w/z>=585,medium=!wide&&w>=600;
  const fit=Math.min(1,available/w);
  $('#spec').textContent=(w>=600?'Планшет':'Телефон')+' · '+w+' dp'+(fit<.999?' · масштаб '+Math.round(fit*100)+'%':'');
+ $('#tip').hidden=mode==='icons'||mode==='sheet'||m.id===8;
+ $('#spec').hidden=mode==='icons';
  board.innerHTML='';
- for(const view of (both?['cards','order']:[mode])){
-  const isDetail=view==='order';
+ fillLegend();
+ for(const view of (both?['cards','order','vertical']:mode==='icons'?[]:[mode])){
+  const isDetail=view!=='cards',vertical=view==='vertical';
   const unit=document.createElement('section');
   unit.style.width=w*fit+'px';
-  const label=isDetail?'Детали заказа':a.active?'Карточка в списке':a.archive?'Карточка в архиве':'Карточка в истории';
+  const label=view==='sheet'?'Диалог статуса':vertical?'Детали · вертикальная шкала':isDetail?'Детали · горизонтальная шкала':a.active?'Карточка в списке':a.archive?'Карточка в архиве':'Карточка в истории';
   const height=w<600?Math.round(w*2.15):w<840?960:840;
-  unit.innerHTML='<h2>'+label+'</h2><div class="frame"><div class="device '+(wide?'wide ':medium?'medium ':'')+(isDetail?'detail':'list')+(m.id===4?' ready':m.id===6||m.id===7?' bad':'')+'" style="width:'+w+'px;--s:'+z+';--scroll:'+(height-56)+'px;transform:scale('+fit+')">'+(isDetail?detail(m,wide):card(m))+'</div></div>';
+  unit.innerHTML='<h2>'+label+'</h2><div class="frame"><div class="device '+(wide?'wide ':medium?'medium ':'')+(isDetail?'detail':'list')+(vertical?' portrait':'')+tone(m.id)+'" style="width:'+w+'px;--s:'+z+';--scroll:'+(height-56)+'px;transform:scale('+fit+')">'+(isDetail?detail(m,wide):card(m))+'</div></div>';
   board.append(unit);
-  scaleB(unit.querySelector('.timeline'),m)
+  const device=unit.querySelector('.device');
+  scaleB(unit.querySelector('.timeline'),m,vertical?'vertical':'horizontal');
+  if(view==='sheet')openStatus(device,m)
  }
- resizeFrames();url()
+ resizeFrames();url();
+ if(mode==='sheet')requestAnimationFrame(()=>$('.sheetBox')?.scrollIntoView({block:'nearest'}))
 }
 function resizeFrames(){document.querySelectorAll('.frame').forEach(f=>f.style.height=f.firstChild.getBoundingClientRect().height+'px')}
 function switchView(target){
  mode=target;render();
- if($('#board').getBoundingClientRect().top<0)$('nav').scrollIntoView()
+ if(mode!=='sheet'&&$('#board').getBoundingClientRect().top<0)$('nav').scrollIntoView()
 }
 const modal=$('dialog');
 function show(type){
  const m=getData();
- const title=({info:'Статус',bonus:'Бонусы за этот заказ',cancel:'Отменить заказ?',received:'Я забрал заказ',repeat:'Повторить заказ',rate:'Оценить заказ',remove:'Удалить заказ?'})[type];
- const text=({info:m.events.filter(e=>e.state!=='wait').map(e=>'<div class="pair">'+e.title+'<b>'+e.stamp+'</b></div>').join(''),bonus:'За этот заказ предусмотрено 12 витаминок.',received:'Подтвердите получение заказа № '+orderNumber+'.',cancel:'Заказ № '+orderNumber+' будет отменён в примере.',repeat:'В корзину будут добавлены товары из заказа № '+orderNumber+'.',rate:'<div class="row">'+[1,2,3,4,5].map(i=>'<button style="font-size:30px;color:var(--blue)" data-result="rate" aria-label="Оценка '+i+'">☆</button>').join('')+'</div>',remove:'В приложении заказ исчезнет из истории. Здесь данные останутся в макете.'})[type];
+ const title=({bonus:'Бонусы за этот заказ',cancel:'Отменить заказ?',received:'Я забрал заказ',repeat:'Повторить заказ',rate:'Оценить заказ',remove:'Удалить заказ?'})[type];
+ const text=({bonus:'За этот заказ предусмотрено 12 витаминок.',received:'Подтвердите получение заказа № '+orderNumber+'.',cancel:'Заказ № '+orderNumber+' будет отменён в примере.',repeat:'В корзину будут добавлены товары из заказа № '+orderNumber+'.',rate:'<div class="row">'+[1,2,3,4,5].map(i=>'<button style="font-size:30px;color:var(--blue)" data-result="rate" aria-label="Оценка '+i+'">☆</button>').join('')+'</div>',remove:'В приложении заказ исчезнет из истории. Здесь данные останутся в макете.'})[type];
  modal.innerHTML='<h2>'+title+'</h2>'+text+(['cancel','received'].includes(type)?'<button class="round primary" data-result="'+type+'">Подтвердить</button>':'')+'<button class="round" data-result="close">Закрыть</button>';
  modal.showModal()
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');
- if(!b){if(e.target.closest('.card'))switchView('order');return}
+ if(!b){if(e.target.matches('.veil')){closeStatus(e.target);return}if(e.target.closest('.card'))switchView('order');return}
  if(b.id==='theme'){document.body.classList.toggle('dark');render()}
- if(b.dataset.mode)switchView(b.dataset.mode);
+ if(b.dataset.mode){switchView(b.dataset.mode);return}
+ if(b.hasAttribute('data-dismiss')){closeStatus(b.closest('.veil'));return}
+ if(b.dataset.act==='info'){openStatus(b.closest('.device'),getData());return}
+ if(b.hasAttribute('data-status')){
+  set('status',b.dataset.status);
+  if(mode==='icons')mode=isSmall()?'cards':'both';
+  render();$('nav').scrollIntoView();return
+ }
  if(b.dataset.act)show(b.dataset.act);
  if(b.classList.contains('heart')){
   const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.textContent=on?'♥':'♡'
@@ -351,7 +430,7 @@ document.addEventListener('click',e=>{
   render()
  }
 });
-document.addEventListener('keydown',e=>{if(e.target.matches('.card')&&e.key==='Enter')switchView('order')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.veil')){closeStatus($('.veil'));return}if(e.target.matches('.card')&&e.key==='Enter')switchView('order')});
 document.addEventListener('toggle',resizeFrames,true);
 $('.controls').addEventListener('change',render);
 let lastWidth=innerWidth;window.addEventListener('resize',()=>{if(innerWidth!==lastWidth){lastWidth=innerWidth;render()}});
@@ -455,3 +534,4 @@ FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
  -->
 </body></html>
+
